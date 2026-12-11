@@ -13,7 +13,7 @@ Check every claim against the code and the PoC. State what holds. State what is 
 
 **This tool does not decide anything.** It is a self-check before submission, not a ruling. The platform's own triagers make the real call — on duplicates, known issues, severity, and acceptance. Treat the verdict below as your own working opinion, never as a prediction of theirs.
 
-**Verification rule.** Open every cited `file:line`. Read the exact range. Treat every live/on-chain claim as unverified until the report shows the read. Code and an executed PoC are the only proof. (See `~/.claude/audit-doctrine.md`.)
+**Verification rule.** Open every cited `file:line`. Read the exact range. Treat every live/on-chain claim as unverified until the report shows the read. Code and an executed PoC are the only proof.
 
 ---
 
@@ -153,7 +153,7 @@ For a RE-REVIEW of a revised report, do not reproduce the whole shape: emit the 
 
 ## 6. Notes
 
-- This is a pre-flight self-check only. Still run the kill gate in `~/.claude/audit-doctrine.md`. Still run the platform's own review before filing — that review, not this one, decides the outcome.
+- This is a pre-flight self-check only. Still run the platform's own review before filing — that review, not this one, decides the outcome.
 - Map impact to the program's own scope text. Never infer scope from memory.
 - Mark a severity rule unverifiable if it sits behind a program login page. Never treat it as settled.
 - Before the FINAL submission decision — not every re-review round — run one fresh pass with no shared context; it catches what the author already has an answer for. Per-round double passes during fast iteration are wasted motion; the author's new evidence and the platform's own review are the stronger checks.
