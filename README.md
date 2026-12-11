@@ -19,9 +19,27 @@ Each axis is scored 0–100%. Gaps are ranked **blocking**, **substantive**, or 
 
 It does not check for duplicate or prior-art status. That requires a platform's private submission history, which is not available locally. The skill says so plainly in its output instead of guessing.
 
+## Installation
+
+Clone the repo and copy the skill folder into your Claude Code skills directory:
+
+```
+git clone https://github.com/v1ktorrr0x/triage-report.git
+cp -r triage-report/triage-report ~/.claude/skills/triage-report
+```
+
+On Windows (PowerShell):
+
+```
+git clone https://github.com/v1ktorrr0x/triage-report.git
+Copy-Item -Recurse triage-report\triage-report $HOME\.claude\skills\triage-report
+```
+
+Restart Claude Code, or start a new session, so it picks up the new skill. Confirm it loaded by running `/triage-report` — it should show up in the skill list.
+
 ## Usage
 
-Install as a Claude Code skill (drop the `triage-report/` folder into `~/.claude/skills/`), then invoke it with a drafted report:
+Invoke it with a drafted report:
 
 ```
 /triage-report path/to/report.md
