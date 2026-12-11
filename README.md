@@ -1,23 +1,24 @@
 # triage-report
 
-A Claude Code skill that triages web3 security / bug-bounty reports for validity and submission readiness.
+A Claude Code skill that checks a web3 security / bug-bounty report for validity and submission readiness before you file it.
 
-It reviews a drafted finding the way a professional bug-bounty triage reviewer does: score the evidence, state what holds, state what is missing, and give the exact next step to close each gap. The output is constructive by design — it never returns a bare rejection.
+It reviews a drafted finding the way an experienced reviewer would: check the evidence, state what holds, state what is missing, and give the exact next step to close each gap. The output is constructive by design — it never returns a bare rejection.
+
+**This is a self-check, not a ruling.** The platform you submit to has its own triagers, and they make the real call — on duplicates, known issues, final severity, and acceptance. This tool only helps you find gaps before they do.
 
 ## What it checks
 
-The skill scores a report on four axes:
+- **Code evidence** — does the cited code actually do what the report claims?
+- **Attack reachability** — does an unprivileged attacker reach the full, end-to-end impact, not just a step toward it?
+- **Impact & scope fit** — does the harm match an in-scope severity row, outside every carve-out?
+- **PoC rigor** — does the proof of concept run and prove the claim against a clean control, with no shortcuts?
 
-- **Code behaves as reported** — does the cited code actually do what the report claims?
-- **Attack achieves impact** — does an unprivileged attacker reach the full, end-to-end impact, not just a step toward it?
-- **Impact mapping** — does the harm match an in-scope severity row, outside every carve-out?
-- **PoC demonstrates impact** — does the proof of concept run and prove the claim against a clean control, with no shortcuts?
-
-Each axis is scored 0–100%. Gaps are ranked **blocking**, **substantive**, or **polish**, each with one line of evidence and one line of fix. The skill ends every review with a plain verdict — keep working it, or drop it — plus the concrete next step.
+Gaps are ranked **blocking**, **substantive**, or **polish**, each with one line of evidence and one line of fix. The skill ends every review with a plain verdict — keep working it, or drop it — plus the concrete next step.
 
 ## What it does not do
 
-It does not check for duplicate or prior-art status. That requires a platform's private submission history, which is not available locally. The skill says so plainly in its output instead of guessing.
+- It does not check for duplicate or known-issue status. That requires a platform's private submission history, which is not available locally. The skill says so plainly in its output instead of guessing.
+- It does not decide final severity or acceptance. Those are the platform's triagers' call, not this tool's.
 
 ## Installation
 
@@ -45,8 +46,8 @@ Invoke it with a drafted report:
 /triage-report path/to/report.md
 ```
 
-or paste the report text directly. The skill returns a scored write-up: metrics, gaps, assumptions, strengths, and next steps.
+or paste the report text directly. The skill returns a write-up: checks, gaps, assumptions, strengths, a verdict, and next steps.
 
 ## Scope
 
-Built for web3 / smart-contract security findings — the kind submitted to bug-bounty and audit-contest platforms. The scoring rubric and checklist generalize across programs and chains; they are not tied to any one target or engagement.
+Built for web3 / smart-contract security findings — the kind submitted to bug-bounty and audit-contest platforms. The checklist generalizes across programs and chains; it is not tied to any one target, engagement, or platform.
